@@ -1,50 +1,28 @@
 <!doctype html>
-<!--[if lt IE 7 ]><html class="ie ie6" lang="en"> <![endif]-->
-<!--[if IE 7 ]><html class="ie ie7" lang="en"> <![endif]-->
-<!--[if IE 8 ]><html class="ie ie8" lang="en"> <![endif]-->
-<!--[if (gte IE 9)|!(IE)]><!--><html lang="en"> <!--<![endif]-->
+<html lang="en">
 <head>
 <meta charset="utf-8">
-
-<!--
-••••••••••••••••••••••••
-
-Powered by Type & Grids™
-www.typeandgrids.com
-
-••••••••••••••••••••••••
--->
-
-<title>404 Not Found</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-
-<!-- CSS
-================================================================================================= -->
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/themes/type_04.css">
-<link rel="stylesheet" href="css/themes/color_13.css">
-
-<!--[if lt IE 9]>
-	<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
-<![endif]-->
-
-<!-- Favicons
-============================================================================================= -->
-<link rel="shortcut icon" href="images/favicons/favicon.ico">
-<link rel="apple-touch-icon" href="images/favicons/apple-touch-icon.png">
-<link rel="apple-touch-icon" sizes="72x72" href="images/favicons/apple-touch-icon-72x72.png">
-<link rel="apple-touch-icon" sizes="114x114" href="images/favicons/apple-touch-icon-114x114.png">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No such channel</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+.lost { container-type: inline-size; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; background: var(--black); }
+.lost nav { display: flex; } .lost nav a { flex: 1; background: var(--c); }
+.lost div { padding: 2cqw 0 4cqw; display: grid; gap: 2cqw; }
+.lost p { margin: 0 var(--m); font-size: clamp(19px, 1.8cqw, 34px); }
+</style>
 </head>
 <body>
-
-<div class="container">
-	<div class="sixteen columns">
-		<h1 style="margin-top: 60px">404 Not Found</h1>
-		<p><em>The requested URL could not be found on this server.</em></p>
-		<p><strong><a href="index.html">&laquo; Return home</a></strong></p>
-	</div>
-</div>
-
+<main class="lost">
+  <nav aria-label="Channels that do exist">
+    <a href="/#hello" aria-label="Hello" style="--c:var(--white)"></a><a href="/#game-film" aria-label="Game Film" style="--c:var(--yellow)"></a><a href="/#no-signal" aria-label="No Signal" style="--c:var(--cyan)"></a><a href="/#live-wire" aria-label="Live Wire" style="--c:var(--green)"></a><a href="/#static" aria-label="Static" style="--c:var(--magenta)"></a><a href="/#local-programming" aria-label="Local Programming" style="--c:var(--red)"></a><a href="/#program-guide" aria-label="Program Guide" style="--c:var(--blue)"></a>
+  </nav>
+  <div>
+    <h1 class="fit" style="--s:12cqw;--w:79.2%;--l:-.0247em;--s2:16cqw;--w2:56.3%;--l2:-.01em">No such channel</h1>
+    <p>That page isn’t on the air. Pick a bar, or <a href="/">start from the top</a>.</p>
+  </div>
+</main>
 </body>
 </html>

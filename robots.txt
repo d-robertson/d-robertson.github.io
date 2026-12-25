@@ -1,1 +1,3 @@
 User-agent: *
+Allow: /
+Sitemap: https://d-robertson.github.io/sitemap.xml

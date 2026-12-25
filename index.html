@@ -1,159 +1,335 @@
 <!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-
-<title>Derek Robertson</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-
-<!-- CSS
-================================================================================================= -->
-<link rel="stylesheet" href="css/base.css">
-<link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&display=swap" rel="stylesheet">
-
-<!-- Favicons
-================================================================================================= -->
-<link rel="shortcut icon" href="images/favicons/favicon.ico">
-<link rel="apple-touch-icon" href="images/favicons/apple-touch-icon.png">
-<link rel="apple-touch-icon" sizes="72x72" href="images/favicons/apple-touch-icon-72x72.png">
-<link rel="apple-touch-icon" sizes="114x114" href="images/favicons/apple-touch-icon-114x114.png">
-<link rel="stylesheet" type="text/css" href="assets/css/styles.css">
-
-<!-- JS
-================================================================================================= -->
-<script src="js/libs/modernizr.min.js"></script>
-<script src="js/libs/jquery-1.8.3.min.js"></script>
-<script src="js/libs/jquery.easing.1.3.min.js"></script>
-<script src="js/libs/jquery.fitvids.js"></script>
-<script src="js/script.js"></script>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derek Robertson, software engineer in Spokane</title>
+<meta name="description" content="Full-stack software engineer in Spokane, Washington. TV advertising software by day. After hours: computer vision, a voice assistant that never goes online, and small apps for people I know.">
+<link rel="canonical" href="https://d-robertson.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://d-robertson.github.io/">
+<meta property="og:title" content="Derek Robertson, software engineer">
+<meta property="og:description" content="Full-stack engineer in Spokane. Basketball film into box scores, a voice assistant with no internet, a wiring diagram you can switch on.">
+<meta property="og:image" content="https://d-robertson.github.io/img/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Derek Robertson's portrait printed in black ink across seven television color bars.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hyperlegible.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Derek Robertson","url":"https://d-robertson.github.io/","jobTitle":"Software Engineer","worksFor":{"@type":"Organization","name":"Madhive"},"address":{"@type":"PostalAddress","addressLocality":"Spokane","addressRegion":"WA","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/derek-w-robertson/","https://github.com/d-robertson"]}
+</script>
 </head>
 <body>
+<a class="skip" href="#hello">Skip to the words</a>
 
-<!-- Write preloader to page - this allows the site to load for users with JS disabled -->
-<script type="text/javascript">
-	document.write("<div id='sitePreloader'><div id='preloaderImage'><img src='images/loader.svg' alt='Preloader' /></div></div>");
+<nav class="strip" aria-label="Channels" hidden>
+  <a href="#hello" style="--c:var(--white)"><b>0</b><span>Hello</span></a>
+  <a href="#game-film" style="--c:var(--yellow)"><b>1</b><span>Game Film</span></a>
+  <a href="#no-signal" style="--c:var(--cyan)"><b>2</b><span>No Signal</span></a>
+  <a href="#live-wire" style="--c:var(--green)"><b>3</b><span>Live Wire</span></a>
+  <a href="#static" style="--c:var(--magenta)"><b>4</b><span>Static</span></a>
+  <a href="#local-programming" style="--c:var(--red)"><b>5</b><span>Small Apps</span></a>
+  <a class="on-dark" href="#program-guide" style="--c:var(--blue)"><b>6</b><span>Résumé</span></a>
+  <a class="on-dark" href="#contact" style="--c:var(--black)"><b>7</b><span>Contact</span></a>
+  <button type="button" data-hold aria-pressed="false" title="Pause all motion on this page"><span aria-hidden="true" class="hold-icon"></span><span>Hold</span></button>
+</nav>
 
-	
-	
-</script>
+<header class="hero" id="top">
+  <div class="set">
+    <nav class="bars" aria-label="Channels, big buttons">
+      <a class="bar" href="#hello" style="--c:var(--white)"><span class="tag"><span><b>0</b> Hello</span><em><i>Who I am and what I do all day</i></em></span></a>
+      <a class="bar" href="#game-film" style="--c:var(--yellow)"><span class="tag"><span><b>1</b> Game Film</span><em><i>Basketball video in, box score out</i></em></span></a>
+      <a class="bar" href="#no-signal" style="--c:var(--cyan)"><span class="tag"><span><b>2</b> No Signal</span><em><i>A voice assistant that never goes online</i></em></span></a>
+      <a class="bar" href="#live-wire" style="--c:var(--green)"><span class="tag"><span><b>3</b> Live Wire</span><em><i>A photo of a wiring diagram, switched on</i></em></span></a>
+      <a class="bar" href="#static" style="--c:var(--magenta)"><span class="tag"><span><b>4</b> Static</span><em><i>How I try not to fool myself</i></em></span></a>
+      <a class="bar" href="#local-programming" style="--c:var(--red)"><span class="tag"><span><b>5</b> <span class="wide"> Local Programming</span><span class="slim"> Small Apps</span></span><em><i>Small apps for people I know</i></em></span></a>
+      <a class="bar" href="#program-guide" style="--c:var(--blue)"><span class="tag"><span><b>6</b> <span class="wide"> Program Guide</span><span class="slim"> Résumé</span></span><em><i>My résumé, as a TV listing</i></em></span></a>
+    </nav>
+    <canvas class="ink" data-face="img/portrait.webp" role="img" aria-label="Portrait of Derek printed in black ink across seven color bars: short hair, heavy glasses, a mustache and a big grin."></canvas>
+  </div>
+  <div class="cast" aria-hidden="true"><i style="--c:var(--blue)"></i><i></i><i style="--c:var(--magenta)"></i><i></i><i style="--c:var(--cyan)"></i><i></i><i style="--c:var(--white)"></i></div>
+  <div class="slate">
+    <h1 class="fit name"><span class="away">Derek Robertson</span><span class="first" aria-hidden="true">Derek</span><span class="sp" aria-hidden="true"></span><span class="last" aria-hidden="true">Robertson</span></h1>
+    <p class="role">Full-stack software engineer in Spokane, Washington. By day I work on TV advertising software at Madhive. After hours I build things that watch basketball film, talk without the internet, and turn wiring diagrams into working circuits.</p>
+    <ul class="plug">
+      <li><a class="paper" href="mailto:dwilliamrobertson@gmail.com">Email me</a></li>
+      <li><a href="https://www.linkedin.com/in/derek-w-robertson/" style="--c:var(--minus-i)">LinkedIn</a></li>
+      <li><a href="https://github.com/d-robertson" style="--c:var(--plus-q)">GitHub</a></li>
+      <li><a href="#program-guide">Résumé</a></li>
+      <li class="pluge" aria-hidden="true"><i></i><i></i><i></i></li>
+      <li><button type="button" data-hold aria-pressed="false" title="Pause all motion on this page"><span aria-hidden="true" class="hold-icon"></span>Hold</button></li>
+      <li><button type="button" data-tone aria-pressed="false">Sound: <span>off</span></button></li>
+    </ul>
+  </div>
+</header>
 
-<div class="container">
-	
-	<!-- Header begins ========================================================================== -->
-	<header>
-		<nav>
-			<h1>Derek Robertson</h1>
-		</nav>
-		<hr />
-	</header>
-	<!-- Header ends ============================================================================ -->
-	
-	<!-- Work page begins ======================================================================= -->
-	<div id="work">
-	
-		
-	</div>
-	<!-- Work page ends ========================================================================= -->
-	
-	<!-- About page begins ====================================================================== -->
-	<div id="about">
-		
-		
-			
-		<h1>Hi i'm Derek,</h1>
-		<h1>
-			Spokane based web developer with 5 years creative problem solving and programming experience. My passion is creating simple clean solutions to difficult problems through software. Utilising coding and collaboration to build and maintain modern web applications. My experience ranges from small static sites to large <br> full stack applications. 
-		</h1>
-			
-			
-			
-	
-			
-	
-		
-		
-	</div>
-	<div class="projects">
-		<h1>Projects I have built from the ground up</h1>
+<main>
 
-		<div class="project left">
-			<div class="overlay">
-				<a href="https://redeemfit.com" target="_blank">
-					<div class="overlay_container center_xy">
-						<h2>view project</h2>
-						<h3>a subscription based video streaming site</h3>
-					</div>
-				</a>
-				
-			</div>
-			<div class="center_xy">
-				<h2>Redeem Fit</h2>
-			</div>
+<!-- 0 ------------------------------------------------------------------ -->
+<section class="ch hello" id="hello" style="--paper:var(--white)" aria-labelledby="h-hello">
+  <h2 class="fit" id="h-hello" tabindex="-1" style="--s:20.15cqw;--w:150%;--l:-.07em;--s2:34cqw;--w2:86.7%;--l2:-.0295em">Hello</h2>
+  <div class="hello-body">
+    <div class="lead">
+      <p>I’ve built web software for a living since 2017. First it was client projects here in Spokane, then a site with more than a million monthly users, and now the tools people use to plan and sell TV advertising.</p>
+      <p>After hours, AI agents write most of the code, this page included, and I decide whether it’s any good. I set the bar before they start, and one of them does nothing but recount the others’ numbers. So my LinkedIn is about right: I “pretty much just chat with Claude about code and coach baseball now.”</p>
+    </div>
+    <dl class="card">
+      <div><dt>Program</dt><dd>Derek Robertson</dd></div>
+      <div><dt>Role</dt><dd>Software Engineer, Madhive</dd></div>
+      <div><dt>Station</dt><dd>Spokane, Washington</dd></div>
+      <div><dt>On air since</dt><dd>2017</dd></div>
+      <div><dt>Works in</dt><dd>TypeScript, JavaScript, Python, Node, SQL, PHP, and lately Swift</dd></div>
+      <div><dt>Also</dt><dd>Coaches high-school baseball</dd></div>
+    </dl>
+  </div>
+  <div class="piece gate" data-ident="gate">
+    <div class="lane"><p class="ask" data-ask aria-live="polite">Can I run the tests?</p></div>
+    <i class="arm" aria-hidden="true"></i>
+    <div class="calls"><button type="button" class="push" data-yes>Let it through</button><button type="button" class="push" data-no>Send it back</button></div>
+    <p class="cc" aria-live="polite"><span data-say>A small version of a tool I built. An AI agent asks, and nothing happens until you answer.</span></p>
+  </div>
+</section>
 
-		</div>
-		<div class="project right">
-			<div class="overlay">
-				<a href="https://zoomgive.com" target="_blank">
-					<div class="overlay_container center_xy">
-						<h2>view project</h2>
-						<h3>a campaign managment donation site</h3>
-					</div>
-				</a>
-				
-			</div>
-			<div class="center_xy">
-				<h2>Zoomgive</h2>
-			</div>	
-			
-		</div>
-	</div>
-	<div class="education_employment">
+<!-- 1 ------------------------------------------------------------------ -->
+<section class="ch film" id="game-film" style="--paper:var(--yellow)" aria-labelledby="h-film">
+  <h2 class="fit" id="h-film" tabindex="-1" style="--s:15cqw;--w:111.6%;--l:-.0269em;--s2:24cqw;--w2:64.9%;--l2:-.0111em">Game Film</h2>
+  <div class="piece" data-ident="film">
+    <canvas data-src="img/ball.bin" role="img" aria-label="A dense black line drawing. Tall arcs rise out of a thicket of short vertical strokes: the path of the ball through one whole game recording, halftime included."></canvas>
+    <p class="cc"><span>Every line is the ball, as my tracker saw it in one whole game recording, halftime included. The tall arcs are shots. The thicket is dribbling.</span></p>
+    <label class="scrub"><span>Drag through the game</span><input type="range" min="0" max="1000" value="0" aria-label="Drag through the game"><output data-clock aria-hidden="true">0:00</output></label>
+  </div>
+  <div class="copy">
+    <h3>Basketball video in, box score out.</h3>
+    <div>
+      <p>Coaches lose hours rewatching film to get accurate stats. This system watches it for them and writes down who shot, who scored and who was on the floor.</p>
+      <p>It runs in about twenty steps, and each one leaves a file the next can pick up. A detector finds the ball and the rim. A tracker I trained follows the ball when bodies hide it. The gym scoreboard gets read into a timeline that pins made baskets to a moment. Then a vision model looks at eight frames around each shot and says who took it, and how sure it is.</p>
+    </div>
+    <div>
+      <h4>Where it stands</h4>
+      <p>A working prototype. Given one game’s video and nothing else, it found 101 of 103 shots and named the right shooter on 68.</p>
+      <p>Naming is the weak spot, so it can also read the rosters and a photo of the paper scorebook. With those, on four games the naming step had never seen, 60 of 68 players’ point totals landed within two points of the human record.</p>
+      <p>Players are told apart by jersey number and team color, and by things like shoes or hair when a number is hidden, within that one game. There’s no face recognition, on purpose.</p>
+    </div>
+  </div>
+  <dl class="facts">
+    <div><dt>1,788</dt><dd>shots tagged by people, used to grade it</dd></div>
+    <div><dt>101 of 103</dt><dd>shots found from the video alone, in one game</dd></div>
+    <div><dt>276</dt><dd>automated tests</dd></div>
+    <div class="made"><dt>Made with</dt><dd>Python, PyTorch, OpenCV, Claude for vision, rented GPUs that switch themselves off</dd></div>
+  </dl>
+</section>
 
-		<h3>Education</h3>
-		<h4>General Assembly</h4>  <p>Full Stack Web Development Immersive 2016</p>
-		
-		<h4>Code Fellows</h4>  <p>Web Development Bootcamp 2015</p>
-		
-		<h4>Free Code Camp</h4>  <p>Full Stack Web Development Certification, Computer Software Engineering 2016-2017</p>
-		
-		
-		<h3>Employment</h3>
-		<h4>studypool.com</h4>
-		<h5>remote</h5>
-		<h5>June 2021 - Current</h5>
-		<p>
-			Wored as part of a small, internation team focused on feature create and maintenance for studypool.com.
-		</p>
-		<p>
-			Built features for an audience of over one million monthly active users.
-		</p>
+<!-- 2 ------------------------------------------------------------------ -->
+<section class="ch quiet" id="no-signal" style="--paper:var(--cyan)" aria-labelledby="h-quiet">
+  <h2 class="fit" id="h-quiet" tabindex="-1" style="--s:15cqw;--w:110.5%;--l:-.0447em;--s2:24cqw;--w2:64.8%;--l2:-.0154em">No Signal</h2>
+  <div class="piece screen" data-ident="face">
+    <canvas role="img" aria-label="Two glowing eyes and a smile on a black screen. They follow your pointer, and fall asleep if you leave them alone."></canvas>
+    <p class="cc talk" data-said aria-hidden="true"><span data-who="it">Hi. I live in an old iPhone and never go online. Ask me something.</span></p>
+    <p class="away" data-heard aria-live="polite"></p>
+    <div class="asks" role="group" aria-label="Things to ask it">
+      <button type="button" data-ask="Ten minutes, starting now.">Set a timer for ten minutes.</button>
+      <button type="button" data-ask="11.52. I didn’t guess, I did the math.">What’s 18 percent of 64?</button>
+      <button type="button" data-ask="No. Everything I know fits in this phone.">Are you online?</button>
+      <button type="button" data-ask="Easily. I have nobody to tell." data-wink>Can you keep a secret?</button>
+    </div>
+  </div>
+  <p class="aside">A re-enactment, with the face redrawn and the lines written for this page. The pause is real: 2.3 seconds, the median over 95 chat replies logged on the phone.</p>
+  <div class="copy">
+    <h3>A voice assistant that lives in an old iPhone and never goes online.</h3>
+    <div>
+      <p>It hears you, thinks with a 1.2-billion-parameter model, and answers out loud. There’s no account and no cloud, and nothing you say leaves the phone.</p>
+      <p>Ordinary code owns anything with a right answer: timers, dates, math. It writes the reply too, so the model can’t garble it. Handed 1,024 to read out, the model once said “one thousand two hundred forty-four.”</p>
+    </div>
+    <div>
+      <h4>The hard part was memory, both kinds</h4>
+      <p>The phone has 3 GB to run everything, and the model alone is 963 MB. That model also can’t rewind, so any change meant rereading the whole conversation. Saving its state at good moments cut the time before it starts writing from 29 seconds to 1.3 in scripted tests.</p>
+      <p>Then there were alarms, which fail quietly. A script generated thousands of phrasings and checked each one against a second calculation, written separately. It found 955 wrong answers that hand-written tests had missed. The finished build passes all 47,832.</p>
+    </div>
+  </div>
+  <dl class="facts">
+    <div><dt>2.3 s</dt><dd>from the end of your question to its first spoken word</dd></div>
+    <div><dt>15 a second</dt><dd>tokens, on a 2018 phone’s processor alone</dd></div>
+    <div><dt>0</dt><dd>servers</dd></div>
+    <div class="made"><dt>Made with</dt><dd>Swift, llama.cpp, on-device speech, and a Mac in the cloud, because I don’t own one</dd></div>
+  </dl>
+</section>
 
-		<h4>crowdhubapps.com</h4>
-		<h5>Spokane, WA</h5>
-		<h5>March 2017 - January 2021</h5>
-		<p>
-			software developer for crowdhubapps building fullstack applications using php, mysql, jquery, and cordova.
-		</p>
-	</div>
+<!-- 3 ------------------------------------------------------------------ -->
+<section class="ch wire" id="live-wire" style="--paper:var(--green)" aria-labelledby="h-wire">
+  <h2 class="fit" id="h-wire" tabindex="-1" style="--s:15cqw;--w:123.2%;--l:-.0529em;--s2:24cqw;--w2:73.5%;--l2:-.021em">Live Wire</h2>
+  <div class="piece" data-ident="wire">
+    <div class="board" data-board></div>
+    <p class="cc"><span data-say>A photo of a wiring diagram goes in, and one of these comes out. Glow means live, moving dots mean current. Flip a switch.</span></p>
+  </div>
+  <div class="copy">
+    <h3>Photograph a wiring diagram. Get a circuit you can switch on.</h3>
+    <div>
+      <p>The booklet that comes with a bathroom fan assumes you already know. This turns a photo of its diagram into a small working model, so you can flip each switch and watch which wires go live. The one above is a small version redrawn for this page.</p>
+      <p>Look at where the wires enter the unit. Same wire, new color. That’s the part the booklets make confusing.</p>
+    </div>
+    <div>
+      <h4>Don’t trust the reading</h4>
+      <p>A vision model reads the diagram, and plain code refuses to take its word for it. Every wire end has to join exactly one connection. There has to be one power source. Every light, fan and heater has to come on when all the switches do.</p>
+    </div>
+  </div>
+  <dl class="facts">
+    <div class="wide"><dt>Prototype</dt><dd>built in summer 2026 and resting. A dense commercial schematic still beats it</dd></div>
+    <div><dt>Two tries</dt><dd>then you get an honest error, because a confident wrong circuit is worse than none</dd></div>
+    <div class="made"><dt>Made with</dt><dd>Node, Express, SVG, and Claude for vision</dd></div>
+  </dl>
+</section>
 
+<!-- 4 ------------------------------------------------------------------ -->
+<section class="ch noise" id="static" style="--paper:var(--magenta)" aria-labelledby="h-static">
+  <h2 class="away" id="h-static" tabindex="-1">Static</h2>
+  <div class="piece snow" data-ident="word">
+    <canvas data-word="STATIC" role="img" aria-label="Drifting television static. The word STATIC is hidden in it, visible only because its dots drift the other way."></canvas>
+    <p class="cc" aria-live="polite"><span data-say>There’s a word in there. You can only see it because it moves.</span></p>
+    <button type="button" class="push" aria-pressed="false">Press and hold to freeze it</button>
+  </div>
+  <div class="copy">
+    <h3>How I try not to fool myself.</h3>
+    <div>
+      <p>Here are twenty experiments on nothing. Each one is random noise, and by the usual test about one in twenty looks like a discovery anyway.</p>
+    </div>
+    <div>
+      <p>So I write down what counts as a pass, commit it, and only then look at the result. Nineteen times so far, on forecasts and on live prices I recorded from several exchanges. Most of the answers were no.</p>
+    </div>
+  </div>
+  <div class="trials" data-ident="trials">
+    <canvas role="img" aria-label="Twenty small scatter plots of random dots. The ones that pass the usual test for significance turn black."></canvas>
+    <div class="tally">
+      <button type="button" class="push">Run twenty more</button>
+      <p>Experiments <b data-run>0</b></p>
+      <p>“Discoveries” <b data-hit>0</b></p>
+      <p>Real ones <b>0</b></p>
+      <p class="away" data-heard aria-live="polite"></p>
+    </div>
+  </div>
+  <h3 class="log-head">Things that fooled me, briefly</h3>
+  <ol class="log">
+    <li><b>Wrong clock</b><p>Prices on five exchanges seemed to break away from a sixth whenever things moved fast. Then a check showed one side moving 23 seconds before the other, which can’t happen. My PC’s clock was slow. I withdrew the result 22 minutes after committing it.</p></li>
+    <li><b>Impossible</b><p>Six days of market data held 145 different hours. There are 144 in six days. An agent whose whole job is recounting from the raw data caught it, and the bug behind it.</p></li>
+    <li><b>Too good</b><p>A new film model beat the old rule by two thirds. It had trained on the same plays it was graded on. On games it had never seen, it lost to the rule it was meant to replace.</p></li>
+    <li><b>Bad answer key</b><p>The film system kept missing assists. Some of them it had found, and the answer key had their times wrong by up to 205 seconds. Fixing the key more than doubled the count without touching the model.</p></li>
+    <li><b>Wrong suspect</b><p>Three rounds of work blamed the tracker for losing the ball handler. Better tracking made the results worse. The player had been tracked all along, in the other team’s color.</p></li>
+    <li><b>Silence</b><p>Seventy-eight trade messages went into a parser and none came out. No error, and every test passed, because the tests used made-up messages. Now real traffic gets captured before anyone writes a parser.</p></li>
+  </ol>
+</section>
 
-	
-	<!-- About page ends ======================================================================== -->
-	
-	<!-- Footer begins ========================================================================== -->
-	<footer class="sixteen columns">
-		<hr />
-		<ul id="footerLinks">
-			<li><strong>Location:</strong> Spokane, WA</li>
-			<li><strong>Email:</strong> <a href="mailto:dwilliamrobertson@gmail.com">dwilliamrobertson@gmail.com</a></li>
-			
-			<li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/derek-robertson-66069a104" target="_blank">www.linkedin.com/in/derek-robertson</a></li>
-			<li><strong>Github:</strong> <a href="https://github.com/d-robertson" target="_blank">github.com/d-robertson</a></li>
-			<li id="copy_reserved"></li>
-		</ul>
-	</footer>
-	<!-- Footer ends ============================================================================ -->
-		
-</div><!-- container -->
+<!-- 5 ------------------------------------------------------------------ -->
+<section class="ch local" id="local-programming" style="--paper:var(--red)" aria-labelledby="h-local">
+  <h2 id="h-local" tabindex="-1"><span class="fit" style="--s:19.6cqw;--w:148.8%;--l:-.0692em;--s2:34cqw;--w2:82.4%;--l2:-.0267em">Local</span> <span class="fit" style="--s:13cqw;--w:88.7%;--l:-.0307em;--s2:19cqw;--w2:54.7%;--l2:-.009em">Programming</span></h2>
+  <div class="piece strands" data-ident="merge">
+    <div class="ends"><button type="button" class="push" data-add="0">Phone +</button><button type="button" class="push" data-add="1">Laptop +</button></div>
+    <canvas role="img" aria-label="Two rows of beads. Round black beads are things the phone recorded, square white beads are things the laptop recorded. When the network comes back both rows become the same sequence."></canvas>
+    <p class="cc"><span data-say>How one of my apps keeps a phone and a laptop in step when the signal drops.</span></p>
+    <button type="button" class="net" role="switch" aria-checked="false" data-net><span>Network</span><i aria-hidden="true"></i></button>
+  </div>
+  <div class="copy">
+    <h3>Small apps for people I know.</h3>
+    <div>
+      <p>They’re made for gyms, dugouts and living rooms, where nobody wants another account. The team site and the TV remote are live. The others are prototypes, or did their job and stopped.</p>
+      <p>Gyms have terrible reception, so the practice planner keeps a list of what happened on each device and works everything else out from that. It runs with no connection, and two devices can catch up later without an argument. Try it above.</p>
+    </div>
+    <ul class="listing">
+      <li><b>Approval desk</b><p>A prototype I ran in spring 2026. When an AI coding agent wanted to run something, my phone buzzed and it waited until I said yes. The rule was a database trigger, so an agent couldn’t file a request that was already approved.</p></li>
+      <li><b>Team site</b><p>The public site I built for a high-school baseball program in spring 2026. Schedules for five teams came from two outside services that never announce changes, so it logged every change.</p></li>
+      <li><b>Practice planner</b><p>Plans a basketball practice in seconds and runs it from the sideline, with drills drawn as moving X’s and O’s.</p></li>
+      <li><b>Film fixer</b><p>A coach’s iPad videos kept failing to upload with “something went wrong.” The cause was hidden data tracks. The tool was running that afternoon, and it has cleaned 25 files out of 25.</p></li>
+      <li><b>TV remote</b><p>Replaced a remote app full of ads. It finds the TV again when the router gives it a new address, and it survived an update that blacklisted the certificate hobby remotes share.</p></li>
+      <li><b>Swing timer</b><p>Hears the coach shout “swing,” hears the crack of the bat, and times the gap. All it needs is the phone’s microphone.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6 ------------------------------------------------------------------ -->
+<section class="ch guide" id="program-guide" style="--paper:var(--blue)" aria-labelledby="h-guide">
+  <h2 class="fit" id="h-guide" tabindex="-1" style="--s:13cqw;--w:84.3%;--l:-.0279em;--s2:17cqw;--w2:60.6%;--l2:-.0128em">Program Guide</h2>
+  <div class="epg">
+    <button type="button" class="push" data-print>Print résumé</button>
+    <div class="times" aria-hidden="true"><i>2015</i><i>2016</i><i>2017</i><i>2021</i><i>2022</i><i class="now">2024 to now</i></div>
+    <h3>School, then work</h3>
+    <ol>
+      <li><b>Code Fellows</b><span>Web development bootcamp</span><time>2015</time></li>
+      <li><b>General Assembly</b><span>Student, then teaching assistant</span><time>2016</time></li>
+      <li><b>CrowdHub Apps</b><span>Software Developer</span><time>Mar 2017 to Jan 2021</time></li>
+      <li><b>Studypool</b><span>Software Engineer</span><time>Jun 2021 to Jul 2022</time></li>
+      <li><b>Frequence</b><span>Software Engineer</span><time>From Sep 2022</time></li>
+      <li class="on"><b>Madhive</b><span>Software Engineer. Madhive bought Frequence in 2024 and I came with it.</span><time>Sep 2024 to now</time></li>
+    </ol>
+    <div class="times season" aria-hidden="true"><i>Spring 2026</i><i>Summer</i><i>Fall</i><i class="now">Now</i></div>
+    <h3>After hours</h3>
+    <ol class="season">
+      <li style="--a:1;--b:2"><b>Team site</b><span>Baseball schedules and stats</span><time>Apr to May</time></li>
+      <li style="--a:2;--b:4"><b>Game Film</b><span>Basketball video to box score</span><time>Jul to Oct</time></li>
+      <li class="on" style="--a:4;--b:5;--r:1 / span 2"><b>No Signal</b><span>Offline voice assistant</span><time>Dec</time></li>
+      <li style="--a:1;--b:2;--r:2"><b>Market data</b><span>Live feeds and experiments</span><time>May to Jun</time></li>
+      <li style="--a:2;--b:3;--r:2"><b>Live Wire</b><span>Wiring simulator</span><time>Jul to Aug</time></li>
+      <li style="--a:3;--b:4;--r:2"><b>Practice planner</b><span>For a varsity coach</span><time>Aug to Sep</time></li>
+    </ol>
+    <h3>Dugout</h3>
+    <ol class="season">
+      <li class="on" style="--a:1;--b:5"><b>High-school baseball coach</b><span>Seasonal</span><time>Since Feb 2026</time></li>
+    </ol>
+  </div>
+  <div class="jobs">
+    <article><h3>Madhive</h3><p>Software that local media sales teams use to plan, sell and run TV and digital advertising. I’ve worked on it since 2022, first at Frequence, then here.</p></article>
+    <article><h3>Studypool</h3><p>A small international team and an audience of more than a million people a month. I built new features and kept the old ones running.</p></article>
+    <article><h3>CrowdHub Apps</h3><p>Nearly four years of full-stack client work in PHP, MySQL, jQuery and Cordova, from scoping the job with the client to getting it through QA and out the door. In those years I also built a subscription video site and a donation platform from the ground up.</p></article>
+  </div>
+</section>
+</main>
+
+<!-- 7 ------------------------------------------------------------------ -->
+<footer class="ch off-air" id="contact" style="--paper:var(--black)" aria-labelledby="h-contact">
+  <h2 class="fit" id="h-contact" tabindex="-1" style="--s:14cqw;--w:101.2%;--l:-.0275em;--s2:22cqw;--w2:62.1%;--l2:-.0118em">Stay Tuned</h2>
+  <p class="mail"><a class="fit" href="mailto:dwilliamrobertson@gmail.com" style="--s:7cqw;--w:75%;--l:-.0153em;--s2:6.64cqw;--w2:75%;--l2:-.0153em">dwilliamrobertson@gmail.com</a></p>
+  <div class="bye">
+    <p class="big">Got something that needs building, or something that needs to stop breaking? I’d like to hear about it.</p>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/derek-w-robertson/">linkedin.com/in/derek-w-robertson</a></li>
+      <li><a href="https://github.com/d-robertson">github.com/d-robertson</a></li>
+    </ul>
+    <div class="colophon">
+      <p>Print this page and you’ll get a one-page résumé.</p>
+      <p>This page is plain HTML, CSS and JavaScript, and it doesn’t track you. <a href="https://github.com/d-robertson/d-robertson.github.io">Here’s the source</a>. The project code is private, but ask me about any of it.</p>
+      <p><button type="button" class="push" data-off>Turn the set off</button></p>
+    </div>
+  </div>
+</footer>
+
+<button class="dark" type="button" data-on hidden><span class="away">Turn the set back on</span></button>
+
+<!-- What the printer sees. -->
+<article class="paper-copy">
+  <header><p class="p-name">Derek Robertson</p><p>Full-stack software engineer, Spokane, Washington<br><a href="mailto:dwilliamrobertson@gmail.com">dwilliamrobertson@gmail.com</a>, <a href="https://www.linkedin.com/in/derek-w-robertson/">linkedin.com/in/derek-w-robertson</a>, <a href="https://github.com/d-robertson">github.com/d-robertson</a>, <a href="https://d-robertson.github.io/">d-robertson.github.io</a></p></header>
+  <p>I’ve built web software for a living since 2017: client projects, a site with more than a million monthly users, and now TV advertising software. After hours I build computer vision, on-device AI and small offline-first apps, directing AI coding agents and setting the bar before I see the result.</p>
+  <h2>Work</h2>
+  <p><b>Software Engineer, Madhive</b> (formerly Frequence), remote. September 2022 to now.<br>Software that local media sales teams use to plan, sell and run TV and digital advertising. Joined Frequence in 2022; Madhive acquired it in 2024.</p>
+  <p><b>Software Engineer, Studypool</b>, remote. June 2021 to July 2022.<br>New features and maintenance on a small international team, for an audience of more than a million monthly users.</p>
+  <p><b>Software Developer, CrowdHub Apps</b>, Spokane. March 2017 to January 2021.<br>Full-stack client applications in PHP, MySQL, jQuery and Cordova, from scoping with clients through QA to release.</p>
+  <p><b>Teaching Assistant, General Assembly</b>, Seattle. November to December 2016.</p>
+  <h2>Selected projects, 2026</h2>
+  <p><b>Basketball video to box score.</b> About twenty resumable stages in Python: detection, ball tracking with a model trained for it, scoreboard reading, and a vision model that names the shooter. On four games the naming step had never seen, 60 of 68 players’ point totals landed within two points of the human record, given rosters and a photo of the paper scorebook.</p>
+  <p><b>Offline voice assistant.</b> Swift and llama.cpp on a 2018 iPhone. A 1.2-billion-parameter model, median 2.3 seconds to the first spoken word over 95 logged replies, no network.</p>
+  <p><b>Wiring diagram simulator.</b> A photo becomes an interactive circuit. A vision model extracts it and plain code checks it before anything is drawn.</p>
+  <p><b>Live market data research.</b> Order-book recording and forecasting experiments, with the bar committed before the result nineteen times.</p>
+  <p><b>High-school baseball site.</b> The public site for a five-team program. Schedules came from two outside services that never announce changes, so it logged every change.</p>
+  <h2>Works in</h2>
+  <p>TypeScript, JavaScript, Python, Node, SQL, PHP, and lately Swift. PyTorch, OpenCV, SQLite, Express, Vite, Web Push, service workers, Raspberry Pi.</p>
+  <h2>School</h2>
+  <p>General Assembly, Web Development Immersive, 2016. Code Fellows, 2015.</p>
+</article>
+
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
