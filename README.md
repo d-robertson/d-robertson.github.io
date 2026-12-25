@@ -25,6 +25,7 @@ Any static server works. Opening `index.html` straight from disk won't, because 
 | `js/idents/static.js` | Static. The word you can only see while it moves, and twenty experiments on noise. |
 | `js/idents/merge.js` | Local Programming. Two offline logs that merge. |
 | `tools/fit.py` | Works out the font size and width that make a headline fill the page exactly. |
+| `tools/eyes.py` | Cuts the hero picture out of the original headshot, which is in the git history. |
 | `tools/art.py` | Draws the share card, the icons and the hero picture for browsers without WebGL. |
 
 ## Changing things
