@@ -1,5 +1,5 @@
 // The hero. Seven plain CSS color bars sit underneath; this canvas lays one
-// black ink over all of them, and each bar prints the same portrait through a
+// black ink over all of them, and each bar prints the same photograph through a
 // different screen. The pointer behaves like a magnet held against the glass.
 
 import { loop, fitCanvas, clamp, held } from './lib.js';
@@ -10,8 +10,8 @@ const FRAG = `precision highp float;
 uniform vec2 uSize;            // canvas, device px
 uniform float uR, uT, uTune, uP;
 uniform float uEdge[8];        // bar edges, device px
-uniform sampler2D uFace;
-uniform vec4 uFit;             // portrait x, y, w, h in device px
+uniform sampler2D uPhoto;
+uniform vec4 uFit;             // photograph x, y, w, h in device px
 uniform vec3 uMag;             // magnet x, y, strength
 
 float hash(float n){ return fract(sin(n*127.1)*43758.5453); }
@@ -38,17 +38,17 @@ void main(){
   vec2 q = p-uMag.xy;
   float reach = 150.*uR, g = uMag.z*exp(-dot(q,q)/(reach*reach));
   vec2 s = uMag.xy + rot(q, g*1.5)*(1.-.42*g);        // bends the screens hard
-  vec2 f = uMag.xy + rot(q, g*.3)*(1.-.14*g);         // bends the face a little
+  vec2 f = uMag.xy + rot(q, g*.3)*(1.-.14*g);         // bends the photograph a little
   f.x += slip*uR;
 
   vec2 uv = (f-uFit.xy)/uFit.zw;
   float tone = 1.;
-  if(uv.x>0. && uv.x<1. && uv.y>0. && uv.y<1.) tone = texture2D(uFace, uv).r;
+  if(uv.x>0. && uv.x<1. && uv.y>0. && uv.y<1.) tone = texture2D(uPhoto, uv).r;
   float dark = 1.-tone;
   float thin = .055;
   float c = mix(thin, 1.14, dark);
   float P = uP*uR;
-  vec2 eye = uFit.xy+uFit.zw*vec2(.567,.37);
+  vec2 pupil = uFit.xy+uFit.zw*vec2(.6796,.4614);     // the rings in bar 5 start here
 
   float bar = 0.;
   for(int i=1;i<7;i++) bar += step(uEdge[i], p.x);
@@ -58,7 +58,7 @@ void main(){
   else if(bar<1.5) ink = dots(rot(s,.785), P*1.12, max(dark, .018));
   else if(bar<2.5) ink = ruled(s.y+uT*2.*uR, P, c);
   else if(bar<3.5) ink = ruled((s.x+s.y)*.7071, P, c);
-  else if(bar<4.5) ink = ruled(length(s-eye)-uT*3.*uR, P, c);
+  else if(bar<4.5) ink = ruled(length(s-pupil)-uT*3.*uR, P, c);
   else if(bar<5.5) ink = dots(s, P*1.12, max(dark, .018));
   else             ink = max(ruled((s.x-s.y)*.7071, P, c), ruled((s.x+s.y)*.7071, P, mix(-.3,1.,dark)));
 
@@ -67,10 +67,10 @@ void main(){
 
 export async function startInk(box, canvas, bars) {
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
-  const face = new Image();
-  face.src = canvas.dataset.face;
+  const photo = new Image();
+  photo.src = canvas.dataset.photo;
   if (!gl) return fallback(canvas);
-  try { await face.decode(); } catch { return fallback(canvas); }
+  try { await photo.decode(); } catch { return fallback(canvas); }
 
   const u = {};
   let fit = null, W = 0, H = 0, R = 1;
@@ -93,9 +93,9 @@ export async function startInk(box, canvas, bars) {
     const a = gl.getAttribLocation(prog, 'a');
     gl.enableVertexAttribArray(a);
     gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    for (const n of ['uSize', 'uR', 'uT', 'uTune', 'uP', 'uEdge', 'uFace', 'uFit', 'uMag']) u[n] = gl.getUniformLocation(prog, n);
+    for (const n of ['uSize', 'uR', 'uT', 'uTune', 'uP', 'uEdge', 'uPhoto', 'uFit', 'uMag']) u[n] = gl.getUniformLocation(prog, n);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, face);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, photo);
     for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   }
@@ -147,7 +147,7 @@ export async function startInk(box, canvas, bars) {
       x += (grow[i] / sum) * W * R;
       edge.push(x);
     }
-    // Nobody touching it for a while: let the magnet drift across the face by itself.
+    // Nobody touching it for a while: let the magnet drift across the glasses by itself.
     let mx = ptr.x, my = ptr.y, want = ptr.want;
     if (!still && !ptr.want && performance.now() - ptr.last > 3500 && t > 3) {
       mx = W * (0.5 + 0.3 * Math.sin(t * 0.37)); my = H * (0.5 + 0.34 * Math.sin(t * 0.53 + 1));
@@ -170,10 +170,12 @@ export async function startInk(box, canvas, bars) {
   const run = loop(box, draw);
   fitCanvas(canvas, (w, h, r) => {
     W = w; H = h; R = r;
-    // Tight crop: brow to collar, centered on the glasses.
-    const ph = Math.max(h * 1.62, w * 0.5), pw = (ph * 4) / 3;
-    // On phones the labels stand up along the bottom, so lift the grin clear of them.
-    fit = { w: pw, h: ph, x: w * 0.5 - pw * 0.527, y: w < 700 ? h - 172 - ph * 0.53 : h * 0.52 - ph * 0.385 };
+    // Just the glasses and eyes: as wide as the bars allow, but never taller than them.
+    // The frames fill 87.5% of the picture's width and are 2.77 times as wide as they are tall.
+    const phone = w < 700, frames = Math.min(w * (phone ? 0.93 : w < 1100 ? 0.8 : 0.74), h * 2.3);
+    const pw = frames / 0.875, ph = pw * (photo.height / photo.width);
+    // On phones the labels stand up along the bottom, so center the glasses in what is left.
+    fit = { w: pw, h: ph, x: w * 0.5 - pw * 0.5009, y: (phone ? (h - 110) * 0.5 : h * 0.485) - ph * 0.505 };
     run.paint();
   });
   canvas.classList.add('is-live');

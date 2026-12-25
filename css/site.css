@@ -101,7 +101,7 @@ h2:focus, h2:focus-visible { outline: none; box-shadow: none; }
 .no-gl .bar:is(:hover, :focus-visible) { flex-grow: 2.6; }
 .ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
 .ink.is-live { opacity: 1; }
-.set.no-gl::after, html:not(.js) .set::after { content: ""; position: absolute; inset: 0; background: url(../img/portrait-ink.webp) 50% 30% / auto 162% no-repeat; pointer-events: none; }
+.set.no-gl::after, html:not(.js) .set::after { content: ""; position: absolute; inset: 0; background: url(../img/eyes-ink.webp) 50% 48% / auto 120% no-repeat; pointer-events: none; }
 .tag { position: absolute; z-index: 2; left: 0; bottom: 0; max-width: 100%; display: grid; background: #000; font: 600 clamp(14px, .76cqw, 24px)/1.25 var(--mono); padding: .5em .72em .57em; }
 .tag > span { white-space: nowrap; }
 .tag b { margin-right: .35em; }
@@ -324,6 +324,8 @@ h2:focus, h2:focus-visible { outline: none; box-shadow: none; }
   .epg .season li { grid-column: auto; grid-row: auto; }
 }
 
+@media (max-width: 1000px) { .set.no-gl::after, html:not(.js) .set::after { background-size: 92% auto; } }
+
 /* --------------------------------------------------------------- phones */
 @media (max-width: 699px) {
   :root { --m: 4cqw; --strip: 40px; }
@@ -333,6 +335,7 @@ h2:focus, h2:focus-visible { outline: none; box-shadow: none; }
   .strip button { flex: 1 1 0; border-left: 1px solid #3a3a3d; } .strip button span:last-child { display: none; }
 
   .hero { height: auto; max-height: none; grid-template-rows: max(330px, 52svh) 16px auto; }
+  .set.no-gl::after, html:not(.js) .set::after { background-size: 106% auto; background-position: 50% 32%; }
   .tag { inset: auto 0 0; padding: 8px 0; justify-items: center; font-size: 13px; }
   .tag > span { writing-mode: vertical-rl; }
   .tag b { margin: 0 0 .4em; }

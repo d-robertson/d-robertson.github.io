@@ -16,7 +16,7 @@ Any static server works. Opening `index.html` straight from disk won't, because 
 |---|---|
 | `index.html` | All the words. The résumé that prints is at the bottom, in `.paper-copy`. |
 | `css/site.css` | Everything visual, including the print styles. |
-| `js/ink.js` | The hero: a WebGL shader that prints one portrait through seven ink screens. |
+| `js/ink.js` | The hero: a WebGL shader that prints one photograph (`img/eyes.webp`) through seven ink screens. |
 | `js/stretch.js` | The name that stretches toward the pointer without changing length. |
 | `js/idents/gate.js` | Hello. The approval desk: an agent asks, a person answers. |
 | `js/idents/film.js` | Game Film. Draws `img/ball.bin`, the real path of a ball through one full game. |
@@ -25,7 +25,7 @@ Any static server works. Opening `index.html` straight from disk won't, because 
 | `js/idents/static.js` | Static. The word you can only see while it moves, and twenty experiments on noise. |
 | `js/idents/merge.js` | Local Programming. Two offline logs that merge. |
 | `tools/fit.py` | Works out the font size and width that make a headline fill the page exactly. |
-| `tools/art.py` | Draws the share card, the icons and the no-WebGL portrait. |
+| `tools/art.py` | Draws the share card, the icons and the hero picture for browsers without WebGL. |
 
 ## Changing things
 
